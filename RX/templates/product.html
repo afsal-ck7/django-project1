@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block metadescription %}
+{{product.description}}
+{% endblock %}
+
+{% block title %}
+    {% if category %}
+    {{product.name}} -RX Garage
+    {% else %}
+        RX Garage
+    {% endif %}
+{% endblock%}
+{% block content %}
+    
+    <div class="container">
+    <br>
+    <div class="row">
+        <div class="col-md-12 col-sm-12 col-lg-12 text-center">
+            <img src="{{product.image.url}}" alt="{{product.name}}" width="350px" height="450px">
+        </div>
+    </div>
+    <center>
+    <div style="min-width: 18rem;">
+        <div class="col-md-12 col-sm-12 col-md-12 col-lg-6" >
+            <h1 class="my_product_title" style="font-size: 30px;">{{product.name}}</h1>
+            <p style="font-size: 20px;">${{product.price}}</p>
+
+            {% if not product.description %}
+                <p>{{category.description}}</p>
+            {% else %}
+                <p class="my_title des">Product Description</p>
+                <p class="text-justify my_prod_text">{{product.description}}</p>
+            {% endif %}
+
+
+            {%if product.stock <= 0 %}
+                <p class="text-justify my_prod_text"><b>Out of Stock</b></p>
+            {% else %}
+                <a class="btn btn-secondary" href="{% url 'cart:add_cart' product.id %}" style="margin-top: 20px;">Add to Cart</a><br><br>
+                {% endif %}
+        </div>
+        </center>
+    </div>
+    </div>
+{% endblock %}

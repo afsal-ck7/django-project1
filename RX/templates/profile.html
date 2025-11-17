@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}
+    Profile
+{% endblock %}
+{% block content %}
+
+<br>
+{% if user.is_authenticated %}
+
+<b><p class="text-center hd" style="font-size: 36px;">Welcome , {{user.username}}</p></b>
+
+{% endif %}
+    <div class="mx-auto text-center hd">
+        <a href="{% url 'shop:allProdCat' %}" class="btn btn-secondary btn-block my_custom_button">Contiune Shopping</a><br><br>
+    </div>
+    <br><br><br><br><br><br>
+
+{% endblock %}

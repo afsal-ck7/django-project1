@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}
+  Login
+{% endblock %}
+{% block content %}
+
+<body class="bg">
+  
+
+  
+  <center>
+    <div class="login-form">
+      <b><p style="font-size: 26px;">Login Here</p></b>
+      <form  method="post">
+        {% csrf_token %}
+        <!-- {{form.as_p}} -->
+         
+        <br>
+        <input type="text" name="username" placeholder="Enter username" required>
+        <input type="password" name="password" placeholder="Enter password" required>
+    
+        
+        <button class="submit">Login</button>
+
+        
+      </form>
+  </center>
+  <br><br><br><br>
+    </div>
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{message}}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <br><br><br>
+{% endblock %}
+        
+</body>

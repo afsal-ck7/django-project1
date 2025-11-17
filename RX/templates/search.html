@@ -1,0 +1,43 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block metadescription %}
+
+    {% if category %}
+    {{category.description}}
+    {% else %}
+    Welcome to RX online store. We offer a wide range of products to
+     suit your needs. Browse through our categories and find the perfect items for you.
+    {% endif %}
+
+{% endblock %}
+
+{% block title %}
+    Search
+{% endblock %}
+
+{% block content %}
+<div>
+    <p class="text-center my_search_text">You have search for : <b>{{query}}</b></p>
+</div>
+<div class="row">
+    {% for product in products  %}
+    <div class="col-md-4 mb-4">
+        <div class=" text-center" >
+            <a href="{{product.get_url}}"><img class="card-img-top my_image" src="{{product.image.url}}" alt="{{product.name}}" style="width: 340px;" height="450px"></a>
+                <div>
+                    <b><p class="card-title" style="margin-top: 10px;">{{product.name}}</p></b>
+                    <p class="card-text" >${{product.price}}</p>
+                </div>
+            </div>
+        </div>
+            <br><br>
+        {% empty %}
+        <div class="row mx-auto">
+            <p class="text-center">0 result found !</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

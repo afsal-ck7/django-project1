@@ -1,0 +1,106 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block metadescription %}
+
+    {% if category %}
+    {{category.description}}
+    {% else %}
+    Welcome to RX online store. We offer a wide range of products to
+     suit your needs. Browse through our categories and find the perfect items for you.
+    {% endif %}
+
+{% endblock %}
+
+{% block title %}
+
+    {% if category %}
+        {{category.name}} - RX Garage
+    {% else %}
+        RX Garage
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+    {% if not category.image %}
+        <center>
+            <h1 class="cat">{{category.name}}</h1>
+        </center>
+        
+    {% else %}
+        <div>
+                <img  src="{{category.image.url}}" alt="{{category.name}}"  width="1520px" height="200px" >
+        
+        </div>
+    {% endif %}
+
+    
+    <div class="mx-auto">
+    {% if category  %}
+    
+            <br>
+            <div>
+                <h1 class="text-center my_title " style="font-size: 46px;">{{category.name}}</h1><br><br><br>
+                <p class="text-justify des" style="margin-left: 15px;">{{category.description}}</p>
+            </div>
+        
+    {% else %}
+    
+    <div>
+        <center>
+            <br><br>
+            <b><p style="font-size: 36px;" >Our Products Collection</p></b>
+
+            <div >
+                <p class="des" style="margin-top: 120px;"><b>Welcome to RX-Garage </b>, The home of legends like the RX100, RD350,YEZDI and other iconic two-stroke machines.
+                     Here we celebrate the bikes that defined pure performance with their unmistakable sound, instant power,
+                      and timeless style. Explore their history, specs, and the passion that keeps these classics alive even today.
+                    Whether you’re a long-time rider or a new enthusiast, you’re right where every two-stroke lover belongs.
+                </p>
+            </div>
+        </center>
+    </div>
+    {% endif %}
+
+
+    <div style="margin-top: 80px;">
+        <div class="row">
+            {% for product in products.object_list  %}
+            <div class="col-md-4 mb-4">
+                <!-- <div class="card h-100 text-center" > -->
+                <div class="text-center" style="margin-top: 20px;">
+                    <a href="{{product.get_url}}" ><img class="card-img-top my_image" src="{{product.image.url}}" alt="{{product.name}}"  height="450px" style="width: 340px;"></a>
+                    <div class="card-body">
+                        <b><p class="card-title" style="margin-top: 20px;">{{product.name}}</p></b>
+                        
+                        {% if product.discount_percentage or product.category.discount_percentage %}
+                        <p style="color: red;">{{product.get_discount_info}}</p>
+                        <strike style="color:firebrick;"><p class="card-text">${{product.price}}</p></strike>${{product.get_final_price}}
+                        
+                        {% else %}
+                        <p class="card-text">${{product.price}}</p>
+
+                        {% endif %}
+                       
+                    </div>
+                </div>
+            </div>
+            <br><br>
+            {% endfor %}
+
+
+        </div>
+        <div class="mx-auto">
+            {% if products.paginator.num_pages > 1 %}
+            <div class="text-center">
+                {% for pg in products.paginator.page_range  %}
+                <a href="?page={{pg}}" class="btn btn-light btn-sm  {% if products.number == pg %}active {% endif %}" >{{pg}}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div><br><br>
+        </div>
+    </div>
+{% endblock %}    
